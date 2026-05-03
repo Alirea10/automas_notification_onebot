@@ -21,11 +21,24 @@ class OneBotChannel:
         if not self.config.enabled:
             return False
 
+        message = self._format_message(payload)
+
+        # 直接指定目标（来自 send_onebot 便利方法）
+        direct_type = str(payload.get("target_type") or "").strip()
+        direct_id = payload.get("target_id")
+        if direct_type and direct_id:
+            target = OneBotTarget(
+                name="direct",
+                enabled=True,
+                target_type=direct_type,
+                target_id=int(direct_id),
+            )
+            return await self._send_to_target(message, target)
+
         if not self.config.targets:
             self.ctx.logger.warning("[notification_onebot] 没有配置通知目标")
             return False
 
-        message = self._format_message(payload)
         results = []
         for target in self.config.targets:
             if not target.enabled:
