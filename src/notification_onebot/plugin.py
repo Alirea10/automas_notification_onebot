@@ -22,7 +22,7 @@ class OneBotChannel:
             return False
 
         if not self.config.target_id:
-            self.ctx.logger.warning("[notification_onebot] 未配置目标 ID")
+            self.ctx.logger.warning("未配置目标 ID")
             return False
 
         message = self._format_message(payload)
@@ -70,7 +70,7 @@ class OneBotChannel:
         data = response.json()
         if data.get("retcode") == 0:
             self.ctx.logger.info(
-                f"[notification_onebot] 消息发送成功: "
+                f"消息发送成功: "
                 f"{target_type}={target_id}"
             )
             return True
@@ -91,10 +91,10 @@ class Plugin:
         raw_config = self.ctx.config.to_dict() if hasattr(self.ctx.config, "to_dict") else dict(self.ctx.config)
         channel = OneBotChannel(self.ctx, Config.model_validate(raw_config))
         self.ctx.get("notify").register_channel("onebot", channel)
-        self.ctx.logger.info("[notification_onebot] 通道已启动")
+        self.ctx.logger.info("通道已启动")
 
     async def on_stop(self, reason: str) -> None:
         notify = self.ctx.get("notify")
         if notify is not None:
             notify.unregister_channel("onebot")
-        self.ctx.logger.info(f"[notification_onebot] 插件停止, reason={reason}")
+        self.ctx.logger.info(f"插件停止, reason={reason}")
