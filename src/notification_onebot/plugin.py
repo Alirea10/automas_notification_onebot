@@ -7,7 +7,7 @@ import httpx
 from app.core import Config as AppConfig
 
 if TYPE_CHECKING:
-    from mas.plugins import PluginContext
+    from app.plugins import PluginContext
 
 from .schema import Config
 
